@@ -31,3 +31,63 @@ button,
 summary {
   -webkit-tap-highlight-color: transparent;
 }
+
+@keyframes trust-progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes trust-copy-in {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes trust-tab-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .trust-copy-transition {
+    animation: trust-copy-in 520ms ease-out both;
+  }
+
+  .trust-tab-transition {
+    animation: trust-tab-in 420ms ease-out both;
+  }
+
+  .trust-progress-fill {
+    animation: trust-progress 3600ms linear forwards;
+    transform-origin: left center;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trust-progress-fill {
+    width: 100%;
+  }
+}
